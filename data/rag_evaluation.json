@@ -1,0 +1,26 @@
+﻿{
+  "evaluation_cases": [
+    {
+      "case_id": "solar_surface_evidence",
+      "question": "What evidence is required when inspecting solar panel surfaces?",
+      "expected_chunk_ids": [
+        "solar_panel_surface-0003"
+      ]
+    },
+    {
+      "case_id": "vegetation_inspection",
+      "question": "What should a technician inspect when checking vegetation shading around solar panels?",
+      "expected_chunk_ids": [
+        "vegetation_shading-0002",
+        "vegetation_shading-0003"
+      ]
+    },
+    {
+      "case_id": "mounting_structure",
+      "question": "What visible mounting structure problems should be inspected?",
+      "expected_chunk_ids": [
+        "mounting_structure-0002"
+      ]
+    }
+  ]
+}

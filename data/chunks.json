@@ -1,0 +1,217 @@
+{
+  "project": "FieldProof",
+  "chunk_size": 900,
+  "chunk_overlap": 150,
+  "total_chunks": 19,
+  "chunks": [
+    {
+      "chunk_id": "mounting_structure-0001",
+      "source": "mounting_structure.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\mounting_structure.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Purpose",
+      "extraction_method": "markdown",
+      "chunk_index": 1,
+      "content": "Evaluate visible mounting structures and support components."
+    },
+    {
+      "chunk_id": "mounting_structure-0002",
+      "source": "mounting_structure.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\mounting_structure.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Inspection Points",
+      "extraction_method": "markdown",
+      "chunk_index": 2,
+      "content": "- Look for visible corrosion.\n- Check for bent or visibly damaged supports.\n- Observe visible loose or missing components.\n- Record accessible mounting structure areas."
+    },
+    {
+      "chunk_id": "mounting_structure-0003",
+      "source": "mounting_structure.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\mounting_structure.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Required Evidence",
+      "extraction_method": "markdown",
+      "chunk_index": 3,
+      "content": "- Clear photographs of mounting structures.\n- Equipment ID.\n- Technician name.\n- Inspection date."
+    },
+    {
+      "chunk_id": "mounting_structure-0004",
+      "source": "mounting_structure.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\mounting_structure.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Assessment Rules",
+      "extraction_method": "markdown",
+      "chunk_index": 4,
+      "content": "- Supported: Evidence clearly supports the observation.\n- Missing: Required photographs or details are absent.\n- Unclear: Structure details cannot be seen clearly.\n- Contradictory: Submitted evidence conflicts with reported details."
+    },
+    {
+      "chunk_id": "mounting_structure-0005",
+      "source": "mounting_structure.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\mounting_structure.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Limitations",
+      "extraction_method": "markdown",
+      "chunk_index": 5,
+      "content": "Photographs cannot confirm structural strength or hidden fastening conditions."
+    },
+    {
+      "chunk_id": "mounting_structure-0006",
+      "source": "mounting_structure.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\mounting_structure.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Human Review",
+      "extraction_method": "markdown",
+      "chunk_index": 6,
+      "content": "An inspection manager must make the final decision."
+    },
+    {
+      "chunk_id": "solar_panel_surface-0001",
+      "source": "solar_panel_surface.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\solar_panel_surface.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Purpose",
+      "extraction_method": "markdown",
+      "chunk_index": 1,
+      "content": "Evaluate visible solar panel surface conditions using submitted inspection evidence."
+    },
+    {
+      "chunk_id": "solar_panel_surface-0002",
+      "source": "solar_panel_surface.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\solar_panel_surface.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Inspection Points",
+      "extraction_method": "markdown",
+      "chunk_index": 2,
+      "content": "- Check for visible cracks and broken glass.\n- Look for scratches, chips, and discoloration.\n- Check for visible dirt, dust, and debris.\n- Record any visible damage with photographs."
+    },
+    {
+      "chunk_id": "solar_panel_surface-0003",
+      "source": "solar_panel_surface.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\solar_panel_surface.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Required Evidence",
+      "extraction_method": "markdown",
+      "chunk_index": 3,
+      "content": "- Clear photographs of the panel surface.\n- Equipment ID.\n- Technician name.\n- Inspection date."
+    },
+    {
+      "chunk_id": "solar_panel_surface-0004",
+      "source": "solar_panel_surface.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\solar_panel_surface.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Assessment Rules",
+      "extraction_method": "markdown",
+      "chunk_index": 4,
+      "content": "- Supported: Clear evidence supports the observation.\n- Missing: Required evidence was not submitted.\n- Unclear: Image quality or visibility is insufficient.\n- Contradictory: Submitted evidence conflicts with another observation."
+    },
+    {
+      "chunk_id": "solar_panel_surface-0005",
+      "source": "solar_panel_surface.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\solar_panel_surface.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Limitations",
+      "extraction_method": "markdown",
+      "chunk_index": 5,
+      "content": "Photographs cannot establish electrical performance or hidden internal damage."
+    },
+    {
+      "chunk_id": "solar_panel_surface-0006",
+      "source": "solar_panel_surface.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\solar_panel_surface.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Human Review",
+      "extraction_method": "markdown",
+      "chunk_index": 6,
+      "content": "An inspection manager must make the final decision."
+    },
+    {
+      "chunk_id": "vegetation_shading-0001",
+      "source": "vegetation_shading.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\vegetation_shading.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Purpose",
+      "extraction_method": "markdown",
+      "chunk_index": 1,
+      "content": "Evaluate visible vegetation and shading around solar panels."
+    },
+    {
+      "chunk_id": "vegetation_shading-0002",
+      "source": "vegetation_shading.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\vegetation_shading.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Inspection Points",
+      "extraction_method": "markdown",
+      "chunk_index": 2,
+      "content": "- Check for trees and branches near panels.\n- Identify visible shadows on panel surfaces.\n- Look for vegetation that may obstruct access.\n- Record potential shading sources."
+    },
+    {
+      "chunk_id": "vegetation_shading-0003",
+      "source": "vegetation_shading.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\vegetation_shading.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Required Evidence",
+      "extraction_method": "markdown",
+      "chunk_index": 3,
+      "content": "- Photographs showing panels and surrounding areas.\n- Equipment ID.\n- Technician name.\n- Inspection date."
+    },
+    {
+      "chunk_id": "vegetation_shading-0004",
+      "source": "vegetation_shading.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\vegetation_shading.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Assessment Rules",
+      "extraction_method": "markdown",
+      "chunk_index": 4,
+      "content": "- Supported: Submitted evidence clearly shows the condition.\n- Missing: No relevant evidence was submitted.\n- Unclear: The surroundings cannot be assessed properly.\n- Contradictory: Evidence conflicts with the reported condition."
+    },
+    {
+      "chunk_id": "vegetation_shading-0005",
+      "source": "vegetation_shading.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\vegetation_shading.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Limitations",
+      "extraction_method": "markdown",
+      "chunk_index": 5,
+      "content": "A photograph cannot establish actual energy production loss."
+    },
+    {
+      "chunk_id": "vegetation_shading-0006",
+      "source": "vegetation_shading.md",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\inspection_procedures\\vegetation_shading.md",
+      "document_type": "inspection_procedure",
+      "page_number": null,
+      "section_title": "Human Review",
+      "extraction_method": "markdown",
+      "chunk_index": 6,
+      "content": "An inspection manager must confirm the final assessment."
+    },
+    {
+      "chunk_id": "solar_inspection_manual-p1-0001",
+      "source": "solar_inspection_manual.pdf",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\manuals\\solar_inspection_manual.pdf",
+      "document_type": "pdf_manual",
+      "page_number": 1,
+      "section_title": null,
+      "extraction_method": "ocr",
+      "chunk_index": 1,
+      "content": "SUNGRID ENERGY\n\nSOLAR INSPECTION REPORT\n\nEquipment ID: SOLAR-001\n\nInspection: Solar panel visual inspection\n\nObservation: Dust accumulation found on panel surface.\n\nTechnician: Test Technician"
+    }
+  ]
+}

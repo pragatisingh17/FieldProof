@@ -1,0 +1,24 @@
+{
+    "case_results": [
+        {
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "precision_at_k": 0.2,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        }
+    ],
+    "overall_metrics": {
+        "average_precision_at_k": 0.26666666666666666,
+        "average_recall_at_k": 1.0,
+        "mean_reciprocal_rank": 0.6666666666666666
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "manuals": [
+    {
+      "document_id": "solar_inspection_manual",
+      "filename": "solar_inspection_manual.pdf",
+      "source_path": "C:\\FIELD PROOF\\knowledge_base\\manuals\\solar_inspection_manual.pdf",
+      "document_type": "pdf_manual",
+      "total_pages": 1,
+      "extracted_pages": 1,
+      "pages": [
+        {
+          "source": "solar_inspection_manual.pdf",
+          "source_path": "C:\\FIELD PROOF\\knowledge_base\\manuals\\solar_inspection_manual.pdf",
+          "page_number": 1,
+          "extraction_method": "ocr",
+          "content": "SUNGRID ENERGY\n\nSOLAR INSPECTION REPORT\n\nEquipment ID: SOLAR-001\n\nInspection: Solar panel visual inspection\n\nObservation: Dust accumulation found on panel surface.\n\nTechnician: Test Technician"
+        }
+      ]
+    }
+  ],
+  "total_manuals": 1,
+  "failed_manuals": []
+}

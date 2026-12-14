@@ -1,0 +1,48 @@
+
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache and test files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local evidence and temporary files
+uploads/*
+!uploads/.gitkeep
+*.tmp
+*.log
+
+# Node and frontend build files
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local backups and generated dependency inventories
+backups/
+
+# Historical duplicate project files
+PROOF/
+
+# Local backup copies of application files
+app/main_before_cors.py
+app/api/evidence_before_review_restore.py
