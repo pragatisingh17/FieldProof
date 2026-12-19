@@ -3,561 +3,350 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FieldProof Public Home Lab Report</title>
-  <meta name="description" content="Public home lab report for FieldProof, a multimodal AI field-work verification platform. Sanitized for publication." />
+  <title>FieldProof home lab notes — Pragati Singh</title>
+  <meta name="description" content="Lab notes from Pragati Singh on building and checking the FieldProof solar inspection demo." />
   <style>
     :root {
-      --ink: #172033;
-      --muted: #5b677a;
-      --line: #d9e1ec;
-      --paper: #f4f7fb;
-      --card: #ffffff;
-      --navy: #111c2e;
-      --blue: #2563eb;
-      --blue-soft: #eaf2ff;
-      --green: #1f7a46;
-      --green-soft: #e8f7ee;
-      --amber: #9a6410;
-      --amber-soft: #fff6e4;
-      --red: #b42318;
+      --ink: #1c2430;
+      --muted: #5c6776;
+      --line: #d7dee8;
+      --paper: #f7f5f1;
+      --card: #fffdf9;
+      --accent: #1f4e79;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       color: var(--ink);
       background: var(--paper);
-      font: 16px/1.6 "Segoe UI", Inter, ui-sans-serif, system-ui, sans-serif;
+      font: 17px/1.65 Georgia, "Times New Roman", serif;
     }
 
-    a { color: var(--blue); }
-    a:hover { text-decoration: none; }
+    a { color: var(--accent); }
+    .wrap { width: min(820px, calc(100% - 32px)); margin: 0 auto; }
 
-    .wrap {
-      width: min(1080px, calc(100% - 32px));
-      margin: 0 auto;
+    header {
+      padding: 42px 0 18px;
+      border-bottom: 1px solid var(--line);
     }
 
-    header.hero {
-      background: var(--navy);
-      color: #e8edf5;
-      padding: 36px 0 32px;
-    }
-
-    .kicker {
-      margin: 0 0 10px;
-      letter-spacing: 0.14em;
-      font-size: 12px;
-      font-weight: 700;
-      color: #93c5fd;
+    .byline {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font: 14px/1.4 "Segoe UI", sans-serif;
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 4vw, 42px);
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 42px);
       line-height: 1.15;
-      letter-spacing: -0.03em;
+      font-weight: 700;
     }
 
-    .lede {
-      max-width: 720px;
-      margin: 0;
-      color: #c5d1e1;
+    .intro { margin: 0; max-width: 68ch; }
+
+    nav {
+      padding: 14px 0;
+      font: 14px/1.4 "Segoe UI", sans-serif;
     }
 
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .chip {
-      border: 1px solid #2b3a50;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      color: #d7e2f0;
-    }
-
-    nav.toc {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: rgba(244, 247, 251, 0.94);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-
-    nav.toc .wrap {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding: 12px 0;
-    }
-
-    nav.toc a {
+    nav a {
+      margin-right: 14px;
       color: var(--muted);
       text-decoration: none;
-      white-space: nowrap;
-      font-size: 13px;
-      font-weight: 600;
     }
 
-    main { padding: 28px 0 64px; }
+    main { padding: 8px 0 48px; }
 
-    section {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 18px;
-      scroll-margin-top: 64px;
-    }
+    section { margin: 28px 0; scroll-margin-top: 16px; }
 
     h2 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.25;
     }
 
-    h3 {
-      margin: 20px 0 8px;
-      font-size: 16px;
-    }
+    h3 { margin: 18px 0 8px; font-size: 18px; }
 
     p { margin: 0 0 12px; }
-    p:last-child { margin-bottom: 0; }
-
-    .muted { color: var(--muted); }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin: 8px 0 4px;
-    }
-
-    .stat {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
-      background: #f8fafc;
-    }
-
-    .stat span {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .stat strong {
-      display: block;
-      margin-top: 6px;
-      font-size: 26px;
-      letter-spacing: -0.03em;
-    }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 8px 0 4px;
-      font-size: 14px;
+      margin: 10px 0 14px;
+      font: 14px/1.45 "Segoe UI", sans-serif;
     }
 
     th, td {
       text-align: left;
       vertical-align: top;
-      padding: 10px 8px;
+      padding: 8px 8px 8px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    th {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    th { color: var(--muted); font-weight: 600; }
+
+    ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+    li { margin: 5px 0; }
+
+    .aside {
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      margin: 14px 0;
     }
 
-    .pass { color: var(--green); font-weight: 700; }
-    .note {
-      background: var(--blue-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: #1e3a6e;
-    }
-
-    .warn {
-      background: var(--amber-soft);
-      border-radius: 10px;
-      padding: 12px 14px;
-      color: #6b4a12;
-    }
-
-    ol.flow, ul.clean { margin: 8px 0 0; padding-left: 20px; }
-    ol.flow li, ul.clean li { margin: 6px 0; }
-
-    .bars { display: grid; gap: 10px; margin-top: 8px; }
-    .bar-row { display: grid; grid-template-columns: 180px 1fr 64px; gap: 10px; align-items: center; }
-    .bar-track { height: 10px; background: #e8eef6; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--blue); }
-    .bar-fill.green { background: #23965a; }
-    .bar-fill.amber { background: #d97706; }
+    .muted { color: var(--muted); }
 
     footer {
-      padding: 0 0 40px;
+      padding: 0 0 36px;
       color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media (max-width: 800px) {
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bar-row { grid-template-columns: 1fr; gap: 4px; }
-      section { padding: 18px; }
+      font: 13px/1.5 "Segoe UI", sans-serif;
     }
 
     @media print {
-      nav.toc, .no-print { display: none; }
+      nav { display: none; }
       body { background: white; }
-      section { break-inside: avoid; border: 0; padding: 0 0 18px; }
-      header.hero { background: white; color: black; padding: 0 0 16px; }
-      .lede, .chip { color: #333; }
-      .chip { border-color: #ccc; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
+  <header>
     <div class="wrap">
-      <p class="kicker">PUBLIC HOME LAB REPORT · SANITIZED</p>
-      <h1>FieldProof home lab</h1>
-      <p class="lede">
-        A public write-up of the local and cloud lab used to build, test, and demonstrate
-        FieldProof, a multimodal AI field-work verification platform for solar inspection evidence.
+      <p class="byline">Pragati Singh · 19 December 2026 · FieldProof</p>
+      <h1>Home lab notes</h1>
+      <p class="intro">
+        I built FieldProof as a solar inspection demo and then ran it on my own machine
+        and on the hosted API. These notes are the public record of that check. I left
+        out keys, database addresses, and the original upload filenames.
       </p>
-      <div class="meta-row">
-        <span class="chip">Report date: 19 December 2026</span>
-        <span class="chip">Lab type: Windows workstation + cloud services</span>
-        <span class="chip">Scenario: SunGrid Energy solar inspection demo</span>
-        <span class="chip">Classification: public, secrets removed</span>
-      </div>
     </div>
   </header>
 
-  <nav class="toc no-print" aria-label="Report sections">
-    <div class="wrap">
-      <a href="#summary">Summary</a>
-      <a href="#scope">Scope</a>
-      <a href="#lab">Lab environment</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#knowledge">Knowledge base</a>
-      <a href="#tests">Tests</a>
-      <a href="#rag">RAG evaluation</a>
-      <a href="#live">Live checks</a>
-      <a href="#security">Security</a>
-      <a href="#limits">Limitations</a>
-      <a href="#reproduce">Reproduce</a>
-    </div>
+  <nav class="wrap" aria-label="Notes sections">
+    <a href="#why">Why I built it</a>
+    <a href="#setup">Setup</a>
+    <a href="#flow">How a file moves</a>
+    <a href="#manuals">Manuals</a>
+    <a href="#tests">Tests</a>
+    <a href="#retrieval">Retrieval</a>
+    <a href="#live">Live API</a>
+    <a href="#limits">Limits</a>
+    <a href="#run">Run it</a>
   </nav>
 
   <main class="wrap">
-    <section id="summary">
-      <h2>1. Executive summary</h2>
+    <section id="why">
+      <h2>Why I built it</h2>
       <p>
-        FieldProof was built and exercised in a home lab that combines a Windows development
-        workstation with hosted PostgreSQL, private object storage, a generative AI API, and a
-        public backend. The lab goal was to prove an inspection workflow: collect evidence,
-        extract document or image information, retrieve procedure text, assess requirements,
-        and leave the final decision with a human manager.
+        Field work usually ends with a folder of photos and a short PDF. The office still
+        has to decide whether those files actually cover the inspection. I wanted a small
+        system that reads the file, looks up the procedure, and writes a review a manager
+        can accept or reject.
       </p>
-      <div class="stats">
-        <div class="stat"><span>Automated tests</span><strong>56 passed</strong></div>
-        <div class="stat"><span>Recall@5</span><strong>1.00</strong></div>
-        <div class="stat"><span>Knowledge chunks</span><strong>19</strong></div>
-        <div class="stat"><span>Live API health</span><strong>Healthy</strong></div>
+      <p>
+        The demo company is made up. I called it SunGrid Energy so the sample sheets had
+        a name. The inspection type is a visual solar check: panel surface, vegetation and
+        shade, mounting hardware, electrical connections, and whether the photo covers the site.
+      </p>
+      <div class="aside">
+        FieldProof reviews submitted evidence. It does not prove that the panels are safe
+        or that the work was finished. A person still makes the final call.
       </div>
-      <p class="note" style="margin-top:16px">
-        FieldProof evaluates submitted evidence. It does not independently confirm that physical
-        work was completed or that equipment is safe. A human inspection manager makes the final
-        review decision.
+      <p>
+        I kept the scope to that demo. There is no proper login yet, and I have not done
+        load testing or a formal security review.
       </p>
     </section>
 
-    <section id="scope">
-      <h2>2. Lab objective and scope</h2>
+    <section id="setup">
+      <h2>Where I ran it</h2>
       <p>
-        The home lab was used to implement and verify a demonstration inspection system for a
-        fictional operator, SunGrid Energy. The demonstration covers visual solar-panel inspection
-        evidence, including photographs and PDF reports.
-      </p>
-      <h3>In scope</h3>
-      <ul class="clean">
-        <li>Evidence upload for PDF, JPEG, PNG, and WEBP files up to 10 MB.</li>
-        <li>Private cloud storage and PostgreSQL metadata.</li>
-        <li>PDF text extraction and OCR for scanned documents.</li>
-        <li>Image analysis with Google Gemini.</li>
-        <li>Hybrid retrieval over inspection procedures using BM25, vector search, and Reciprocal Rank Fusion.</li>
-        <li>Requirement-level verification with citations.</li>
-        <li>Human manager approve or reject decisions.</li>
-      </ul>
-      <h3>Out of scope for this lab report</h3>
-      <ul class="clean">
-        <li>Production authentication, authorization, and tenant isolation.</li>
-        <li>Official engineering certification or electrical safety sign-off.</li>
-        <li>Load testing, disaster recovery drills, and formal penetration testing.</li>
-      </ul>
-    </section>
-
-    <section id="lab">
-      <h2>3. Home lab environment</h2>
-      <p>
-        The lab host is a Windows 11 workstation. Application secrets stay in local environment
-        files and hosted service dashboards. This public report omits credentials, project
-        identifiers, connection strings, and private storage names.
+        Coding and most of the tests happened on my Windows 11 laptop. The database, file
+        storage, model calls, and public API sit in hosted services.
       </p>
       <table>
         <thead>
-          <tr><th>Layer</th><th>Lab component</th><th>Role in FieldProof</th></tr>
+          <tr><th>Piece</th><th>What I used</th></tr>
         </thead>
         <tbody>
-          <tr><td>Workstation</td><td>Windows 11 Home</td><td>Local development, tests, and report generation</td></tr>
-          <tr><td>Backend runtime</td><td>Python 3.12.7 virtual environment</td><td>FastAPI application and RAG services</td></tr>
-          <tr><td>Frontend runtime</td><td>Node.js 26.14.0, Vite, React, TypeScript</td><td>Inspection dashboard</td></tr>
-          <tr><td>OCR</td><td>Tesseract 5.5.3</td><td>Scanned PDF and image text recovery</td></tr>
-          <tr><td>API framework</td><td>FastAPI 0.166.0, Uvicorn</td><td>Evidence, analysis, verification, and review endpoints</td></tr>
-          <tr><td>Database</td><td>Supabase PostgreSQL with pgvector</td><td>Evidence records, review decisions, 768-dimension embeddings</td></tr>
-          <tr><td>Object storage</td><td>Private Supabase Storage bucket</td><td>Uploaded evidence files</td></tr>
-          <tr><td>Generative AI</td><td>Google Gemini, including gemini-embedding-001</td><td>Image analysis, structured extraction support, grounded answers, embeddings</td></tr>
-          <tr><td>Public backend</td><td>Render Docker service</td><td>Hosted FastAPI API and health checks</td></tr>
-          <tr><td>Source</td><td>GitHub repository FieldProof</td><td>Versioned application code</td></tr>
+          <tr><td>Computer</td><td>Windows 11 Home</td></tr>
+          <tr><td>Backend</td><td>Python 3.12.7, FastAPI, Uvicorn</td></tr>
+          <tr><td>Dashboard</td><td>React, TypeScript, Vite, Node.js 26.14.0</td></tr>
+          <tr><td>OCR</td><td>Tesseract 5.5.3</td></tr>
+          <tr><td>Database</td><td>Supabase PostgreSQL with pgvector</td></tr>
+          <tr><td>Files</td><td>a private Supabase Storage bucket</td></tr>
+          <tr><td>Model calls</td><td>Google Gemini, including gemini-embedding-001</td></tr>
+          <tr><td>Public API</td><td>Render, Docker</td></tr>
+          <tr><td>Code</td><td>GitHub, pragatisingh17/FieldProof</td></tr>
         </tbody>
       </table>
     </section>
 
-    <section id="architecture">
-      <h2>4. Architecture exercised in the lab</h2>
+    <section id="flow">
+      <h2>How a file moves through the app</h2>
       <p>
-        The operator path is: technician or inspection manager, React dashboard, FastAPI backend,
-        then storage, database, Gemini, and RAG services. The backend returns a verification
-        report. A manager records the final decision.
+        I upload from the dashboard with a technician name and an equipment ID. The API
+        rejects empty names, files over 10 MB, broken PDFs, and images that are not JPEG,
+        PNG, or WEBP. A PDF also has to have between 1 and 100 pages.
       </p>
-      <ol class="flow">
-        <li>The dashboard uploads a PDF or image with technician name and equipment ID.</li>
-        <li>The API validates file type, size, PDF page count, and image dimensions.</li>
-        <li>The file is stored privately. Metadata is written to PostgreSQL.</li>
-        <li>PDF evidence can be extracted as text, with OCR when the page has no text layer.</li>
-        <li>Image evidence can be analyzed for visible solar-panel observations only.</li>
-        <li>Each inspection requirement retrieves its own manual context through hybrid search.</li>
-        <li>The verifier returns supported, missing, unclear, contradictory, or not applicable.</li>
-        <li>Citations must resolve to retrieved chunks. Fabricated citations are rejected.</li>
-        <li>The manager reviews the report and records approve or reject.</li>
-      </ol>
-      <h3>Primary data stores</h3>
-      <table>
-        <thead>
-          <tr><th>Store</th><th>Contents</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>evidence</code></td><td>Upload metadata, AI analysis fields, verification report, review status</td></tr>
-          <tr><td><code>review_decisions</code></td><td>One manager decision per evidence record</td></tr>
-          <tr><td><code>knowledge_chunks</code></td><td>Procedure text and 768-dimension embeddings</td></tr>
-          <tr><td>Private object storage</td><td>Original uploaded files</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="workflow">
-      <h2>5. Inspection requirements under test</h2>
-      <p>The solar visual-inspection catalogue used in the lab contains five requirements.</p>
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Requirement</th><th>What a photograph can support</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>SOLAR-REQ-001</td><td>Solar panel surface condition</td><td>Visible cracks, dirt, and surface damage. Micro-cracks cannot be ruled out from an ordinary photo.</td></tr>
-          <tr><td>SOLAR-REQ-002</td><td>Vegetation and shading</td><td>Visible vegetation or shadows. Energy-production loss cannot be established from a photo.</td></tr>
-          <tr><td>SOLAR-REQ-003</td><td>Mounting structure condition</td><td>Visible bending, corrosion, or damage. Bolt tightness and structural safety cannot be verified from a photo.</td></tr>
-          <tr><td>SOLAR-REQ-004</td><td>Electrical connection documentation</td><td>Whether connections are documented and visible. Electrical function and grounding cannot be confirmed from a photo.</td></tr>
-          <tr><td>SOLAR-REQ-005</td><td>Inspection site coverage</td><td>Whether an overview image covers the installation. One photo does not document every panel.</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="knowledge">
-      <h2>6. Knowledge base built in the lab</h2>
       <p>
-        The retrieval corpus contains 19 chunks: 18 from three markdown inspection procedures
-        and 1 from a one-page scanned solar inspection manual. Chunk size is 900 characters
-        with 150 characters of overlap. Embeddings use <code>gemini-embedding-001</code> at
-        768 dimensions.
+        If the file is accepted, it goes to private storage and the row goes into PostgreSQL.
+        If the database write fails after the upload, the code tries to delete the stored
+        file so I do not leave an orphan object.
+      </p>
+      <p>
+        For a PDF I can pull the text out. If the page is just a scan, Tesseract has to
+        read it. For a photo, Gemini is asked only about what is visible. I do not let it
+        claim electrical performance from a picture.
+      </p>
+      <p>
+        Before the requirement check, each of the five items searches the manuals on its
+        own. Search mixes keyword matching and vector search. The answer has to cite chunks
+        that were actually retrieved. If the model invents a citation, the report is rejected.
+        After that, a manager can approve or reject.
+      </p>
+      <p>
+        The tables I care about are <code>evidence</code>, <code>review_decisions</code>,
+        and <code>knowledge_chunks</code>.
+      </p>
+    </section>
+
+    <section id="manuals">
+      <h2>What the manuals actually contain</h2>
+      <p>
+        I wrote three short procedure notes: surface, vegetation, and mounting. I also added
+        one scanned one-page sample manual. After chunking at 900 characters with 150
+        characters of overlap, I had 19 chunks. Eighteen came from the markdown notes. One
+        came from the scan.
       </p>
       <table>
         <thead>
-          <tr><th>Source</th><th>Type</th><th>Chunks</th></tr>
+          <tr><th>Source</th><th>Chunks</th></tr>
         </thead>
         <tbody>
-          <tr><td>solar_panel_surface.md</td><td>Inspection procedure</td><td>6</td></tr>
-          <tr><td>vegetation_shading.md</td><td>Inspection procedure</td><td>6</td></tr>
-          <tr><td>mounting_structure.md</td><td>Inspection procedure</td><td>6</td></tr>
-          <tr><td>solar_inspection_manual.pdf</td><td>PDF manual, OCR extracted</td><td>1</td></tr>
+          <tr><td>solar_panel_surface.md</td><td>6</td></tr>
+          <tr><td>vegetation_shading.md</td><td>6</td></tr>
+          <tr><td>mounting_structure.md</td><td>6</td></tr>
+          <tr><td>solar_inspection_manual.pdf</td><td>1</td></tr>
         </tbody>
       </table>
-      <p class="muted">
-        Hybrid search uses BM25 with k1 = 1.5 and b = 0.75, then Reciprocal Rank Fusion with
-        constant 60. Retrieval <code>top_k</code> is limited to 1 through 5.
+      <p>
+        Embeddings are 768 numbers from gemini-embedding-001. Keyword search uses BM25.
+        The two ranked lists are merged with Reciprocal Rank Fusion. I capped top_k at 5
+        so a query cannot pull the whole tiny corpus and call that retrieval.
       </p>
     </section>
 
     <section id="tests">
-      <h2>7. Automated test results</h2>
+      <h2>Tests I ran on 19 December</h2>
       <p>
-        On 19 December 2026 the lab ran the FieldProof pytest suite from the project virtual
-        environment. Result: <span class="pass">56 passed</span> in 16.45 seconds, with one
-        third-party deprecation warning from the PDF library import path.
+        I ran the pytest suite from the project virtual environment. All 56 tests passed.
+        The run took 16.45 seconds. The only noise was a deprecation warning from the PDF
+        library import.
       </p>
-      <table>
-        <thead>
-          <tr><th>Area</th><th>What the tests check</th><th>Result</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Verification validation</td><td>Five statuses, one assessment per requirement, citation resolution, fabricated and cross-requirement citations, human review always required</td><td class="pass">Passed</td></tr>
-          <tr><td>RAG evaluation helpers</td><td>Precision, recall, reciprocal rank, citation validity, average metrics</td><td class="pass">Passed</td></tr>
-          <tr><td>RAG pipeline</td><td>Empty questions, invalid top_k, empty retrieval, successful mocked pipeline</td><td class="pass">Passed</td></tr>
-          <tr><td>Answer generation</td><td>Empty inputs, context preparation, valid citations, fabricated citation rejection, abstention</td><td class="pass">Passed</td></tr>
-          <tr><td>Hybrid search</td><td>Tokenization, BM25 ranking, Reciprocal Rank Fusion, live hybrid search</td><td class="pass">Passed</td></tr>
-          <tr><td>Semantic retrieval</td><td>Query validation and live vector retrieval</td><td class="pass">Passed</td></tr>
-          <tr><td>Vector store and embeddings</td><td>Dimension checks, empty content rejection, saved 768-dimension embeddings</td><td class="pass">Passed</td></tr>
-          <tr><td>Chunking and manuals</td><td>Markdown sections, document pipeline, PDF manual loading</td><td class="pass">Passed</td></tr>
-        </tbody>
-      </table>
-      <p class="muted">
-        Script-style checks for sample PDF extraction and structured field extraction also
-        completed in the same lab environment. Those scripts print extracted SunGrid sample
-        fields such as equipment ID SOLAR-001 and the observation “Dust accumulation found on
-        panel surface.”
+      <p>
+        Those tests cover the verification rules, citation checks, retrieval helpers, answer
+        generation, hybrid search, embeddings, chunking, and loading the PDF manual. A few
+        of the search tests talk to the live database, so this was not only mocked logic.
+      </p>
+      <p>
+        I also ran the older sample scripts. The text PDF extracted cleanly. The structured
+        parser picked up equipment ID SOLAR-001, technician Test Technician, and the line
+        about dust on the panel surface.
       </p>
     </section>
 
-    <section id="rag">
-      <h2>8. Retrieval evaluation</h2>
+    <section id="retrieval">
+      <h2>Retrieval scores, and why precision looks weak</h2>
       <p>
-        The lab re-ran the three-case retrieval evaluation on 19 December 2026 with
-        <code>top_k = 5</code>. Every case recovered all expected chunks. Precision@5 is lower
-        because each query has only one or two labelled relevant chunks, so the remaining
-        retrieved slots count against precision.
+        I re-ran the three labelled questions with five results each.
       </p>
-      <div class="stats">
-        <div class="stat"><span>Average Precision@5</span><strong>0.267</strong></div>
-        <div class="stat"><span>Average Recall@5</span><strong>1.000</strong></div>
-        <div class="stat"><span>Mean Reciprocal Rank</span><strong>0.667</strong></div>
-        <div class="stat"><span>Evaluation cases</span><strong>3</strong></div>
-      </div>
-
-      <h3>Case results</h3>
       <table>
         <thead>
-          <tr><th>Case</th><th>Question focus</th><th>Precision@5</th><th>Recall@5</th><th>Reciprocal rank</th></tr>
+          <tr><th>Question</th><th>Precision@5</th><th>Recall@5</th><th>First useful chunk</th></tr>
         </thead>
         <tbody>
-          <tr><td>solar_surface_evidence</td><td>Required surface-inspection evidence</td><td>0.20</td><td>1.00</td><td>0.50</td></tr>
-          <tr><td>vegetation_inspection</td><td>Vegetation and shading checks</td><td>0.40</td><td>1.00</td><td>0.50</td></tr>
-          <tr><td>mounting_structure</td><td>Visible mounting problems</td><td>0.20</td><td>1.00</td><td>1.00</td></tr>
+          <tr><td>What evidence is needed for panel surfaces?</td><td>0.20</td><td>1.00</td><td>second</td></tr>
+          <tr><td>What should be checked for vegetation and shade?</td><td>0.40</td><td>1.00</td><td>second</td></tr>
+          <tr><td>What mounting problems should be inspected?</td><td>0.20</td><td>1.00</td><td>first</td></tr>
         </tbody>
       </table>
-
-      <h3>Metric comparison</h3>
-      <div class="bars" aria-label="Retrieval metric comparison">
-        <div class="bar-row"><span>Precision@5</span><div class="bar-track"><div class="bar-fill amber" style="width:26.7%"></div></div><span>0.267</span></div>
-        <div class="bar-row"><span>Recall@5</span><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><span>1.000</span></div>
-        <div class="bar-row"><span>Mean reciprocal rank</span><div class="bar-track"><div class="bar-fill" style="width:66.7%"></div></div><span>0.667</span></div>
-      </div>
-      <p class="muted" style="margin-top:12px">
-        Source: FieldProof hybrid search evaluation, 19 December 2026. The mounting-structure
-        query ranked the expected inspection-points chunk first. The surface and vegetation
-        queries ranked a purpose chunk first and the labelled evidence chunk second.
+      <p>
+        Average precision was 0.267. Average recall was 1.000. Mean reciprocal rank was 0.667.
+      </p>
+      <p>
+        Recall looks perfect because the expected chunk did show up in the top five every
+        time. Precision looks poor because I asked for five chunks and most questions only
+        have one or two labelled answers. On a 19-chunk corpus that is expected. I would
+        not quote 0.267 as a production retrieval score. I would say the right notes were
+        found, and the ranking still puts a purpose paragraph ahead of the evidence
+        paragraph on two of the three questions.
       </p>
     </section>
 
     <section id="live">
-      <h2>9. Live service checks</h2>
-      <p>
-        The public backend was checked on 19 December 2026. Health and root endpoints responded
-        successfully. The evidence list endpoint returned demonstration records used during lab
-        testing. This report publishes counts only.
-      </p>
-      <table>
-        <thead>
-          <tr><th>Check</th><th>Observation</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><code>GET /health</code></td><td class="pass">HTTP 200, status healthy</td></tr>
-          <tr><td><code>GET /</code></td><td class="pass">HTTP 200, backend running</td></tr>
-          <tr><td><code>GET /docs</code></td><td class="pass">HTTP 200, OpenAPI documentation available</td></tr>
-          <tr><td>Evidence inventory</td><td>10 demonstration records: 8 PNG, 1 JPEG, 1 PDF</td></tr>
-          <tr><td>Verification status</td><td>6 completed, 4 not verified</td></tr>
-          <tr><td>Review status</td><td>2 approved, 2 rejected, 3 pending human review, 3 not analyzed</td></tr>
-        </tbody>
-      </table>
-      <p class="warn">
-        The public evidence list currently has no application login. Treat the hosted demo as a
-        lab demonstration with synthetic or authorized sample files, and do not upload private
-        inspection data.
-      </p>
-      <p>
-        Public backend: <a href="https://fieldproof-lgh4.onrender.com/health">fieldproof-lgh4.onrender.com/health</a><br />
-        Source repository: <a href="https://github.com/pragatisingh17/FieldProof">github.com/pragatisingh17/FieldProof</a>
-      </p>
-    </section>
-
-    <section id="security">
-      <h2>10. Security and publication controls</h2>
-      <ul class="clean">
-        <li>API keys, database URLs, and the storage service-role key remain server-side environment variables.</li>
-        <li>The storage bucket is private. The frontend never receives the service-role key.</li>
-        <li>Uploads are type-checked. PDFs must contain 1 to 100 pages. Images are limited by format and pixel count.</li>
-        <li>If metadata cannot be saved after a cloud upload, the lab code attempts to delete the stored object.</li>
-        <li>Verification requires human review. The model output is decision support.</li>
-        <li>This public report excludes secrets, local account names, private file paths, and original evidence filenames.</li>
+      <h2>What the public API showed</h2>
+      <p>I called the Render service the same day.</p>
+      <ul>
+        <li><code>/health</code> returned healthy</li>
+        <li><code>/</code> said the backend was running</li>
+        <li><code>/docs</code> opened</li>
+        <li>the evidence list had 10 demo records: 8 PNG, 1 JPEG, 1 PDF</li>
+        <li>6 of those records had a completed verification, 4 did not</li>
+        <li>review state was mixed: 2 approved, 2 rejected, 3 waiting for a manager, 3 not analysed yet</li>
       </ul>
+      <p>
+        I am only publishing counts. The hosted list has no login, so this demo should stay
+        on sample files.
+      </p>
+      <p>
+        Health check: <a href="https://fieldproof-lgh4.onrender.com/health">fieldproof-lgh4.onrender.com/health</a><br />
+        Code: <a href="https://github.com/pragatisingh17/FieldProof">github.com/pragatisingh17/FieldProof</a>
+      </p>
     </section>
 
     <section id="limits">
-      <h2>11. Limitations and remaining lab work</h2>
-      <ul class="clean">
-        <li>The current demonstration has no comprehensive authentication or authorization.</li>
-        <li>The retrieval corpus is small, so Precision@5 stays low even when recall is complete.</li>
-        <li>The knowledge base covers three markdown procedures and one short scanned manual.</li>
-        <li>Photographs cannot prove electrical performance, hidden damage, or structural safety.</li>
-        <li>Rate limiting, monitoring, backup drills, and deployment-level security review are still required before production use.</li>
-        <li>A public frontend URL is not recorded in this report because the lab verification on this date confirmed the hosted API.</li>
-      </ul>
+      <h2>What I would not trust yet</h2>
+      <p>
+        A photo cannot show micro-cracks, bolt torque, grounding, or hidden damage. The
+        manuals say that, and the verifier is supposed to stay inside those limits.
+      </p>
+      <p>
+        The knowledge base is small. Three short notes and one scanned page are enough for
+        a demo, not for a real inspection programme.
+      </p>
+      <p>
+        I still need login, rate limits, monitoring, and a backup restore I have actually
+        tried. Until then this is a lab project.
+      </p>
+      <p>
+        Keys stay on the server. The storage bucket is private. The dashboard never gets
+        the service-role key. Uploads are type-checked. Model output is treated as a draft
+        for a manager, not as a sign-off.
+      </p>
     </section>
 
-    <section id="reproduce">
-      <h2>12. How to reproduce the lab checks</h2>
-      <ol class="flow">
-        <li>Create a Python 3.12 virtual environment and install <code>requirements.txt</code>.</li>
-        <li>Copy <code>.env.example</code> to <code>.env</code> and supply database, Gemini, and storage settings.</li>
+    <section id="run">
+      <h2>How to run the same checks</h2>
+      <ol>
+        <li>Make a Python 3.12 virtual environment and install <code>requirements.txt</code>.</li>
+        <li>Copy <code>.env.example</code> to <code>.env</code> and fill in the database, Gemini, and storage values.</li>
         <li>Start the API with <code>python -m uvicorn app.main:app --reload</code>.</li>
-        <li>Start the dashboard from <code>frontend</code> with <code>npm install</code> and <code>npm run dev</code>.</li>
+        <li>In <code>frontend</code>, run <code>npm install</code> and <code>npm run dev</code>.</li>
         <li>Run <code>python -m pytest tests -q</code>.</li>
         <li>Run <code>python -m app.services.rag.run_rag_evaluation</code>.</li>
-        <li>Open this report at <code>/lab-report</code> on the API host.</li>
+        <li>Open <code>/lab-report</code> if you want these notes in the browser.</li>
       </ol>
-      <p class="muted" style="margin-top:12px">
-        Local API documentation is available at <code>http://127.0.0.1:8000/docs</code>.
-        The dashboard defaults to <code>http://localhost:5173</code>.
+      <p class="muted">
+        Local docs are at http://127.0.0.1:8000/docs. The dashboard defaults to http://localhost:5173.
       </p>
     </section>
   </main>
 
   <footer class="wrap">
-    FieldProof public home lab report · 19 December 2026 · Demonstration data only · Human review required
+    Pragati Singh · FieldProof lab notes · 19 December 2026 · sample data only
   </footer>
 </body>
 </html>

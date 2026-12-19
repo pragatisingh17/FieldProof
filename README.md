@@ -132,11 +132,11 @@ Verification statuses include supported, missing, unclear, contradictory, and no
 
 
 
-## Public Home Lab Report
+## Home lab notes
 
 
 
-A sanitized public report of the FieldProof home lab is available in:
+I wrote up the FieldProof lab checks here:
 
 
 
@@ -146,17 +146,13 @@ A sanitized public report of the FieldProof home lab is available in:
 
 
 
-After the backend is running, open:
+You can open the notes at:
 
 
 
 - Local: http://127.0.0.1:8000/lab-report
 
 - Hosted API: https://fieldproof-lgh4.onrender.com/lab-report
-
-
-
-The hosted URL becomes available after the backend is redeployed with this report included.
 
 
 

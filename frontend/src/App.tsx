@@ -538,7 +538,7 @@ function App() {
             rel="noreferrer"
             style={{ display: "block", textDecoration: "none" }}
           >
-            Public home lab report
+            Lab notes
           </a>
 
           <span className="version">FIELDPROOF MVP · 1.0</span>
