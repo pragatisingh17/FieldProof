@@ -10,7 +10,7 @@ from PIL import Image, UnidentifiedImageError
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.database import SessionLocal
@@ -64,8 +64,10 @@ app.include_router(evidence_router)
 # --------------------------------------------------
 
 # Retained for legacy files uploaded before Supabase migration.
-UPLOAD_DIR = Path(__file__).resolve().parent.parent / "uploads"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+UPLOAD_DIR = PROJECT_ROOT / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+LAB_REPORT_PATH = PROJECT_ROOT / "docs" / "home-lab-report" / "index.html"
 
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
@@ -89,6 +91,25 @@ def home():
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
+
+
+# --------------------------------------------------
+# PUBLIC HOME LAB REPORT
+# --------------------------------------------------
+
+@app.get("/lab-report", response_class=HTMLResponse)
+@app.get("/lab-report/", response_class=HTMLResponse)
+def public_home_lab_report():
+    if not LAB_REPORT_PATH.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="The public home lab report is not available."
+        )
+
+    return FileResponse(
+        path=LAB_REPORT_PATH,
+        media_type="text/html"
+    )
 
 
 # --------------------------------------------------

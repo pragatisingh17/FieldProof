@@ -531,6 +531,16 @@ function App() {
             with the inspection manager.
           </div>
 
+          <a
+            className="sidebar-note"
+            href={`${API_BASE}/lab-report`}
+            target="_blank"
+            rel="noreferrer"
+            style={{ display: "block", textDecoration: "none" }}
+          >
+            Public home lab report
+          </a>
+
           <span className="version">FIELDPROOF MVP · 1.0</span>
         </div>
       </aside>

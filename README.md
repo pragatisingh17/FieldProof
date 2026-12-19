@@ -132,6 +132,34 @@ Verification statuses include supported, missing, unclear, contradictory, and no
 
 
 
+## Public Home Lab Report
+
+
+
+A sanitized public report of the FieldProof home lab is available in:
+
+
+
+- `docs/HOME_LAB_REPORT.md`
+
+- `docs/home-lab-report/index.html`
+
+
+
+After the backend is running, open:
+
+
+
+- Local: http://127.0.0.1:8000/lab-report
+
+- Hosted API: https://fieldproof-lgh4.onrender.com/lab-report
+
+
+
+The hosted URL becomes available after the backend is redeployed with this report included.
+
+
+
 ## Architecture
 
 
